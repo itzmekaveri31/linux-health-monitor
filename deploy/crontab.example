@@ -1,0 +1,6 @@
+# Run a health check every 5 minutes and append the result as a JSON line.
+*/5 * * * * /usr/local/bin/healthmon check --no-color --log-file /var/log/healthmon.jsonl >/dev/null 2>&1
+
+# Dependency-free alternative using the Bash script (alerts via cron's MAILTO on non-zero exit).
+MAILTO=admin@example.com
+*/10 * * * * /opt/linux-health-monitor/scripts/health_check.sh --quiet || true

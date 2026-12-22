@@ -1,0 +1,14 @@
+{
+  "thresholds": {
+    "cpu_warn": 75,
+    "cpu_crit": 90,
+    "mem_warn": 80,
+    "mem_crit": 95,
+    "swap_warn": 50,
+    "swap_crit": 80,
+    "disk_warn": 80,
+    "disk_crit": 90,
+    "load_warn": 1.0,
+    "load_crit": 2.0
+  }
+}

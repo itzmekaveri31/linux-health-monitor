@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Run Python tests
+        run: python -m pytest
+      - name: Smoke test CLI
+        run: |
+          healthmon snapshot
+          healthmon check --disk-warn 100 --disk-crit 100 --cpu-warn 100 --cpu-crit 100 \
+            --mem-warn 100 --mem-crit 100 --load-warn 1000 --load-crit 1000
+
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck scripts/*.sh tests/shell/*.sh
+      - name: Run Bash tests
+        run: bash tests/shell/test_health_check.sh

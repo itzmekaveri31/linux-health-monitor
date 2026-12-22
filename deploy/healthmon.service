@@ -1,0 +1,8 @@
+[Unit]
+Description=Linux health monitor check
+
+[Service]
+Type=oneshot
+# Exit codes 1 (WARNING) and 2 (CRITICAL) are valid results, not service failures.
+SuccessExitStatus=1 2
+ExecStart=/usr/local/bin/healthmon check --no-color --log-file /var/log/healthmon.jsonl
